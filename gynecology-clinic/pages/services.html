@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Women's Health & Gynecology Clinic</title>
+    <meta name="description" content="Comprehensive gynecological services including annual exams, prenatal care, menopause management, and specialized treatments.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <style>
+        /* Additional styles specific to services page */
+        .page-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/services-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .page-banner h2 {
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .breadcrumb li {
+            margin: 0 var(--spacing-xs);
+        }
+        
+        .breadcrumb li:not(:last-child)::after {
+            content: '/';
+            margin-left: var(--spacing-xs);
+            color: var(--light-gray);
+        }
+        
+        .breadcrumb a {
+            color: var(--light-gray);
+        }
+        
+        .breadcrumb .active {
+            color: var(--white);
+        }
+        
+        .services-section {
+            padding: var(--spacing-xxl) 0;
+        }
+        
+        .services-tabs {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .tab-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--medium-gray);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .tab-button {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-family: var(--font-primary);
+            font-weight: 600;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin-bottom: -1px;
+        }
+        
+        .tab-button:hover {
+            color: var(--primary-color);
+        }
+        
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: var(--spacing-lg) 0;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            align-items: center;
+        }
+        
+        .service-detail:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .service-detail:nth-child(even) .service-text {
+            direction: ltr;
+        }
+        
+        .service-detail:nth-child(even) .service-image {
+            direction: ltr;
+        }
+        
+        .service-text h3 {
+            color: var(--primary-dark);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .service-text ul {
+            margin-top: var(--spacing-md);
+        }
+        
+        .service-text li {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .service-image img {
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            width: 100%;
+        }
+        
+        .service-cta {
+            margin-top: var(--spacing-md);
+        }
+        
+        .faq-section {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--off-white);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: var(--spacing-md) var(--spacing-lg);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform var(--transition-normal);
+        }
+        
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+        
+        .faq-answer {
+            padding: 0 var(--spacing-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal), padding var(--transition-normal);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 var(--spacing-lg) var(--spacing-md);
+            max-height: 500px;
+        }
+        
+        @media (max-width: 768px) {
+            .service-detail {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .service-detail:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .service-image {
+                order: -1;
+            }
+            
+            .tab-button {
+                flex: 1 1 auto;
+                text-align: center;
+                padding: var(--spacing-sm) var(--spacing-md);
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="top-header">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> (123) 456-7890</span>
+                    <span><i class="fas fa-envelope"></i> info@womenshealthclinic.com</span>
+                </div>
+                <div class="social-media">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <nav>
+                <div class="logo">
+                    <h1>Women's Health Clinic</h1>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="doctors.html">Our Doctors</a></li>
+                    <li><a href="patient-resources.html">Patient Resources</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="appointment.html" class="appointment-btn">Book Appointment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h2>Our Services</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a href="../index.html">Home</a></li>
+                    <li class="active">Services</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comprehensive Women's Healthcare</h2>
+                <p>Our team of board-certified gynecologists provides a full range of services to address your unique healthcare needs at every stage of life.</p>
+            </div>
+            
+            <div class="services-tabs">
+                <div class="tab-navigation">
+                    <button class="tab-button active" data-tab="preventive-care">Preventive Care</button>
+                    <button class="tab-button" data-tab="pregnancy">Pregnancy & Fertility</button>
+                    <button class="tab-button" data-tab="treatments">Treatments & Procedures</button>
+                    <button class="tab-button" data-tab="specialized">Specialized Care</button>
+                </div>
+                
+                <!-- Preventive Care Tab -->
+                <div id="preventive-care" class="tab-content active">
+                    <div class="service-detail" id="annual-exams">
+                        <div class="service-text">
+                            <h3>Annual Gynecological Exams</h3>
+                            <p>Regular gynecological exams are essential for maintaining your reproductive health and detecting potential issues early. Our comprehensive annual exams include:</p>
+                            <ul>
+                                <li>Pelvic examination</li>
+                                <li>Pap smear for cervical cancer screening</li>
+                                <li>Breast examination</li>
+                                <li>STI screening when appropriate</li>
+                                <li>Discussion of any concerns or symptoms</li>
+                                <li>Personalized health recommendations</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Schedule Your Annual Exam</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/annual-exam.jpg" alt="Doctor consulting with patient during annual exam">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="cancer-screening">
+                        <div class="service-text">
+                            <h3>Cancer Screening & Prevention</h3>
+                            <p>Early detection is key to successful treatment of gynecological cancers. We offer comprehensive screening services to help protect your health:</p>
+                            <ul>
+                                <li>Cervical cancer screening (Pap smears and HPV testing)</li>
+                                <li>Breast cancer screening and clinical breast exams</li>
+                                <li>Ovarian cancer risk assessment</li>
+                                <li>Endometrial cancer screening</li>
+                                <li>Genetic counseling for hereditary cancer syndromes</li>
+                                <li>HPV vaccination</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="patient-resources.html#cancer-prevention" class="btn secondary-btn">Learn More About Prevention</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/cancer-screening.jpg" alt="Doctor reviewing screening results with patient">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="contraception">
+                        <div class="service-text">
+                            <h3>Contraception & Family Planning</h3>
+                            <p>We provide personalized contraception counseling to help you choose the birth control method that best fits your lifestyle, health needs, and family planning goals:</p>
+                            <ul>
+                                <li>Birth control pills, patches, and rings</li>
+                                <li>Long-acting reversible contraception (IUDs, implants)</li>
+                                <li>Barrier methods (diaphragms, condoms)</li>
+                                <li>Emergency contraception</li>
+                                <li>Permanent contraception options</li>
+                                <li>Natural family planning guidance</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Schedule a Consultation</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/contraception.jpg" alt="Various contraception methods">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pregnancy & Fertility Tab -->
+                <div id="pregnancy" class="tab-content">
+                    <div class="service-detail" id="prenatal-care">
+                        <div class="service-text">
+                            <h3>Prenatal Care</h3>
+                            <p>Our comprehensive prenatal care services support you throughout your pregnancy journey, ensuring the health and well-being of both you and your baby:</p>
+                            <ul>
+                                <li>Pre-conception counseling</li>
+                                <li>Regular prenatal check-ups</li>
+                                <li>Ultrasound monitoring</li>
+                                <li>Genetic screening and testing</li>
+                                <li>Management of high-risk pregnancies</li>
+                                <li>Nutritional guidance and support</li>
+                                <li>Preparation for labor and delivery</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Begin Your Prenatal Care</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/prenatal-care.jpg" alt="Doctor performing ultrasound on pregnant woman">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="fertility-services">
+                        <div class="service-text">
+                            <h3>Fertility Services</h3>
+                            <p>For couples experiencing difficulty conceiving, we offer comprehensive fertility evaluation and treatment options:</p>
+                            <ul>
+                                <li>Fertility assessment and testing</li>
+                                <li>Ovulation monitoring</li>
+                                <li>Treatment of underlying conditions affecting fertility</li>
+                                <li>Medication management for ovulation induction</li>
+                                <li>Intrauterine insemination (IUI)</li>
+                                <li>Referrals for advanced reproductive technologies</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Schedule a Fertility Consultation</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/fertility-services.jpg" alt="Doctor discussing fertility options with couple">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Treatments & Procedures Tab -->
+                <div id="treatments" class="tab-content">
+                    <div class="service-detail" id="gynecological-surgery">
+                        <div class="service-text">
+                            <h3>Gynecological Surgery</h3>
+                            <p>Our skilled surgeons offer a range of surgical procedures using the latest minimally invasive techniques whenever possible:</p>
+                            <ul>
+                                <li>Hysteroscopy</li>
+                                <li>Laparoscopy</li>
+                                <li>Endometrial ablation</li>
+                                <li>Hysterectomy (various approaches)</li>
+                                <li>Ovarian cyst removal</li>
+                                <li>Fibroid treatment</li>
+                                <li>Pelvic floor repair</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Schedule a Surgical Consultation</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/gynecological-surgery.jpg" alt="Surgical team performing minimally invasive procedure">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="abnormal-bleeding">
+                        <div class="service-text">
+                            <h3>Abnormal Bleeding Treatment</h3>
+                            <p>We diagnose and treat various causes of abnormal uterine bleeding, helping you find relief from symptoms and addressing underlying conditions:</p>
+                            <ul>
+                                <li>Comprehensive diagnostic evaluation</li>
+                                <li>Hormonal treatments</li>
+                                <li>Non-hormonal medication options</li>
+                                <li>Endometrial ablation</li>
+                                <li>Hysteroscopic procedures</li>
+                                <li>Surgical interventions when necessary</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Get Treatment for Abnormal Bleeding</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/abnormal-bleeding.jpg" alt="Doctor consulting with patient about treatment options">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="pelvic-pain">
+                        <div class="service-text">
+                            <h3>Pelvic Pain Management</h3>
+                            <p>Our specialists are experienced in diagnosing and treating various causes of pelvic pain, helping you find relief and improve your quality of life:</p>
+                            <ul>
+                                <li>Comprehensive diagnostic evaluation</li>
+                                <li>Treatment for endometriosis</li>
+                                <li>Management of fibroids</li>
+                                <li>Ovarian cyst treatment</li>
+                                <li>Pelvic inflammatory disease treatment</li>
+                                <li>Multidisciplinary approach for chronic pelvic pain</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Seek Relief from Pelvic Pain</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/pelvic-pain.jpg" alt="Doctor examining patient with pelvic pain">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Specialized Care Tab -->
+                <div id="specialized" class="tab-content">
+                    <div class="service-detail" id="menopause-management">
+                        <div class="service-text">
+                            <h3>Menopause Management</h3>
+                            <p>We provide comprehensive care to help you navigate the physical and emotional changes of menopause with personalized treatment plans:</p>
+                            <ul>
+                                <li>Evaluation and management of menopausal symptoms</li>
+                                <li>Hormone replacement therapy (when appropriate)</li>
+                                <li>Non-hormonal treatment options</li>
+                                <li>Bone health assessment and osteoporosis prevention</li>
+                                <li>Sexual health support</li>
+                                <li>Lifestyle and nutritional guidance</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Schedule a Menopause Consultation</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/menopause-management.jpg" alt="Doctor discussing menopause management with patient">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="pcos">
+                        <div class="service-text">
+                            <h3>PCOS Management</h3>
+                            <p>Our specialists provide comprehensive care for Polycystic Ovary Syndrome (PCOS), addressing both symptoms and long-term health implications:</p>
+                            <ul>
+                                <li>Diagnostic evaluation and testing</li>
+                                <li>Hormonal management</li>
+                                <li>Fertility support for women with PCOS</li>
+                                <li>Management of metabolic aspects</li>
+                                <li>Hirsutism and acne treatment</li>
+                                <li>Long-term health monitoring</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Get PCOS Support</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/pcos-management.jpg" alt="Doctor reviewing PCOS treatment plan with patient">
+                        </div>
+                    </div>
+                    
+                    <div class="service-detail" id="adolescent-care">
+                        <div class="service-text">
+                            <h3>Adolescent Gynecology</h3>
+                            <p>We provide sensitive, age-appropriate gynecological care for adolescents in a comfortable and supportive environment:</p>
+                            <ul>
+                                <li>First gynecological exams</li>
+                                <li>Menstrual disorder management</li>
+                                <li>Education on reproductive health</li>
+                                <li>HPV vaccination</li>
+                                <li>Contraception counseling</li>
+                                <li>Treatment for common adolescent gynecological issues</li>
+                            </ul>
+                            <div class="service-cta">
+                                <a href="appointment.html" class="btn primary-btn">Schedule an Adolescent Appointment</a>
+                            </div>
+                        </div>
+                        <div class="service-image">
+                            <img src="../images/adolescent-care.jpg" alt="Doctor speaking with adolescent patient and parent">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services and procedures</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">How often should I have a gynecological exam?</div>
+                    <div class="faq-answer">
+                        <p>Most women should have an annual gynecological exam. However, the frequency of certain screenings like Pap smears may vary based on age, medical history, and risk factors. During your first visit, your doctor will recommend a personalized screening schedule based on your individual needs.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What should I expect during my first appointment?</div>
+                    <div class="faq-answer">
+                        <p>Your first appointment will typically include a detailed medical history review, a discussion about your concerns and health goals, and a physical examination. Depending on your age and circumstances, this may include a pelvic exam, Pap smear, breast exam, and other screenings as appropriate. We strive to make your visit as comfortable as possible, and you're welcome to ask questions at any time.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Do you accept insurance?</div>
+                    <div class="faq-answer">
+                        <p>Yes, we accept most major insurance plans. We recommend contacting your insurance provider before your appointment to verify coverage for specific services. Our billing department is also available to help answer questions about insurance coverage and payment options.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How do I know which birth control option is right for me?</div>
+                    <div class="faq-answer">
+                        <p>The best birth control method varies for each woman based on factors like lifestyle, medical history, future pregnancy plans, and personal preferences. During a contraception consultation, your doctor will discuss the benefits, risks, and effectiveness of different options to help you make an informed decision that best suits your needs.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What should I do if I'm experiencing abnormal bleeding?</div>
+                    <div class="faq-answer">
+                        <p>If you're experiencing abnormal bleeding (such as bleeding between periods, heavier than usual flow, or bleeding after menopause), it's important to schedule an appointment for evaluation. While abnormal bleeding can have many causes, some of which are not serious, it's best to have it checked to rule out any concerning conditions and find appropriate treatment.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">When should I start bringing my daughter for gynecological care?</div>
+                    <div class="faq-answer">
+                        <p>The American College of Obstetricians and Gynecologists recommends that girls have their first gynecological visit between the ages of 13 and 15. This initial visit is often a conversation-based appointment to establish care, discuss development, and address any concerns. Pelvic exams are typically not necessary until age 21 unless there are specific symptoms or concerns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment CTA Section -->
+    <section class="appointment-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Schedule Your Appointment?</h2>
+                <p>Our team is here to provide the personalized care you deserve. Take the first step toward better health today.</p>
+                <div class="cta-buttons">
+                    <a href="appointment.html" class="btn primary-btn">Book Online</a>
+                    <span class="or-divider">or</span>
+                    <span class="phone-number"><i class="fas fa-phone"></i> Call (123) 456-7890</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Women's Health Clinic</h3>
+                    </div>
+                    <p>Providing compassionate and comprehensive gynecological care for women of all ages.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="patient-resources.html">Patient Resources</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#annual-exams">Annual Exams</a></li>
+                        <li><a href="#prenatal-care">Prenatal Care</a></li>
+                        <li><a href="#gynecological-surgery">Gynecological Surgery</a></li>
+                        <li><a href="#menopause-management">Menopause Management</a></li>
+                        <li><a href="#contraception">Family Planning</a></li>
+                        <li><a href="#fertility-services">Fertility Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Medical Center Drive<br>Suite 456<br>Anytown, ST 12345</p>
+                        <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                        <p><i class="fas fa-envelope"></i> info@womenshealthclinic.com</p>
+                    </address>
+                    <div class="office-hours">
+                        <p><strong>Hours:</strong> Monday-Friday: 8am-5pm<br>Saturday: 9am-1pm</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Women's Health Clinic. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>
+

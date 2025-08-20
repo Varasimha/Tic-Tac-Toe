@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment - Women's Health & Gynecology Clinic</title>
+    <meta name="description" content="Schedule your appointment with our experienced gynecologists. Easy online booking for new and returning patients.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <style>
+        /* Additional styles specific to appointment page */
+        .appointment-section {
+            padding: var(--spacing-xxl) 0;
+        }
+        
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        .appointment-info {
+            padding-right: var(--spacing-lg);
+        }
+        
+        .appointment-info h2 {
+            color: var(--primary-dark);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .appointment-steps {
+            margin-top: var(--spacing-lg);
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            margin-right: var(--spacing-md);
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .appointment-form-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-lg);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-header h3 {
+            color: var(--primary-dark);
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius-sm);
+            font-family: var(--font-secondary);
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-control.error {
+            border-color: var(--error);
+        }
+        
+        .error-message {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .form-check input {
+            margin-right: var(--spacing-sm);
+            margin-top: 5px;
+        }
+        
+        .form-submit {
+            margin-top: var(--spacing-lg);
+        }
+        
+        .form-submit .btn {
+            width: 100%;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+        
+        .success-message i {
+            font-size: 3rem;
+            color: var(--success);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .success-message h3 {
+            color: var(--success);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .success-message p {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .success-message .btn {
+            margin-top: var(--spacing-md);
+        }
+        
+        .insurance-info {
+            margin-top: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius-md);
+        }
+        
+        .insurance-info h3 {
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-dark);
+        }
+        
+        .insurance-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .insurance-logo {
+            width: 80px;
+            height: 40px;
+            background-color: var(--white);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-xs);
+        }
+        
+        .insurance-logo img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .appointment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .appointment-info {
+                padding-right: 0;
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="top-header">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> (123) 456-7890</span>
+                    <span><i class="fas fa-envelope"></i> info@womenshealthclinic.com</span>
+                </div>
+                <div class="social-media">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <nav>
+                <div class="logo">
+                    <h1>Women's Health Clinic</h1>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="doctors.html">Our Doctors</a></li>
+                    <li><a href="patient-resources.html">Patient Resources</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="appointment.html" class="appointment-btn active">Book Appointment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h2>Book an Appointment</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li><a href="../index.html">Home</a></li>
+                    <li class="active">Book an Appointment</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-container">
+                <div class="appointment-info">
+                    <h2>Schedule Your Visit</h2>
+                    <p>At Women's Health Clinic, we make it easy to schedule your appointment. Whether you're a new patient or returning for follow-up care, our online booking system allows you to choose a time that works best for you.</p>
+                    
+                    <div class="appointment-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Fill Out the Form</h3>
+                                <p>Complete our online appointment request form with your contact information and preferred appointment times.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Confirmation</h3>
+                                <p>Our staff will review your request and contact you to confirm your appointment, typically within 24 business hours.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Prepare for Your Visit</h3>
+                                <p>Once confirmed, you'll receive instructions on how to prepare for your appointment and what to bring.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="emergency-notice">
+                        <h3><i class="fas fa-exclamation-triangle"></i> For Urgent Care</h3>
+                        <p>If you are experiencing a medical emergency, please call 911 or go to your nearest emergency room. For urgent but non-emergency concerns, please call our office directly at (123) 456-7890.</p>
+                    </div>
+                    
+                    <div class="insurance-info">
+                        <h3>Insurance Information</h3>
+                        <p>We accept most major insurance plans. Please bring your insurance card to your appointment. If you have questions about coverage, please contact your insurance provider or our billing department.</p>
+                        <div class="insurance-logos">
+                            <div class="insurance-logo">
+                                <img src="../images/insurance-logo-1.png" alt="Insurance Provider">
+                            </div>
+                            <div class="insurance-logo">
+                                <img src="../images/insurance-logo-2.png" alt="Insurance Provider">
+                            </div>
+                            <div class="insurance-logo">
+                                <img src="../images/insurance-logo-3.png" alt="Insurance Provider">
+                            </div>
+                            <div class="insurance-logo">
+                                <img src="../images/insurance-logo-4.png" alt="Insurance Provider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="appointment-form-container">
+                    <div class="form-header">
+                        <h3>Request an Appointment</h3>
+                        <p>Fields marked with an asterisk (*) are required</p>
+                    </div>
+                    
+                    <form id="appointment-form" action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patient-type">Patient Status</label>
+                            <select id="patient-type" name="patient-type" class="form-control">
+                                <option value="new">New Patient</option>
+                                <option value="returning">Returning Patient</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointment-date">Preferred Date *</label>
+                                <input type="date" id="appointment-date" name="appointment-date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointment-time">Preferred Time *</label>
+                                <select id="appointment-time" name="appointment-time" class="form-control" required>
+                                    <option value="">Select a time</option>
+                                    <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (1:00 PM - 5:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointment-reason">Reason for Visit *</label>
+                            <select id="appointment-reason" name="appointment-reason" class="form-control" required>
+                                <option value="">Select a reason</option>
+                                <option value="annual-exam">Annual Gynecological Exam</option>
+                                <option value="prenatal">Prenatal Care</option>
+                                <option value="menopause">Menopause Management</option>
+                                <option value="contraception">Contraception Consultation</option>
+                                <option value="fertility">Fertility Consultation</option>
+                                <option value="problem">Problem Visit / Specific Concern</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additional-info">Additional Information</label>
+                            <textarea id="additional-info" name="additional-info" class="form-control" rows="4" placeholder="Please provide any additional information that might be helpful for your appointment."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="insurance-check" name="insurance-check">
+                                <label for="insurance-check">I have health insurance and will bring my insurance card to my appointment.</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="privacy-check" name="privacy-check" required>
+                                <label for="privacy-check">I acknowledge that I have read and agree to the <a href="privacy-policy.html">Privacy Policy</a> and understand how my information will be used. *</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="btn primary-btn">Request Appointment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h3>Women's Health Clinic</h3>
+                    </div>
+                    <p>Providing compassionate and comprehensive gynecological care for women of all ages.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="patient-resources.html">Patient Resources</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html#annual-exams">Annual Exams</a></li>
+                        <li><a href="services.html#prenatal-care">Prenatal Care</a></li>
+                        <li><a href="services.html#gynecological-surgery">Gynecological Surgery</a></li>
+                        <li><a href="services.html#menopause-management">Menopause Management</a></li>
+                        <li><a href="services.html#family-planning">Family Planning</a></li>
+                        <li><a href="services.html#fertility-services">Fertility Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Medical Center Drive<br>Suite 456<br>Anytown, ST 12345</p>
+                        <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                        <p><i class="fas fa-envelope"></i> info@womenshealthclinic.com</p>
+                    </address>
+                    <div class="office-hours">
+                        <p><strong>Hours:</strong> Monday-Friday: 8am-5pm<br>Saturday: 9am-1pm</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Women's Health Clinic. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>
+
